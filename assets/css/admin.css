@@ -1,0 +1,137 @@
+/* ============================================================
+   assets/css/admin.css
+   Styles for admin management screens: tables, action icons,
+   filters, and confirmation forms.
+   ============================================================ */
+
+/* Admin two-column layout: sidebar + content */
+.admin-layout {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+    margin-top: var(--space-4);
+}
+
+.admin-sidebar {
+    flex: 0 0 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    position: sticky;
+    top: var(--space-4);
+}
+.admin-sidebar h3 {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
+}
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.admin-nav a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    transition: background .15s, color .15s;
+}
+.admin-nav a:hover { background: var(--primary-light); color: var(--primary-dark); }
+.admin-nav a.active { background: var(--primary); color: #fff; }
+
+.admin-content { flex: 1; min-width: 0; }
+
+/* Question admin card (questions list page) */
+.question-admin-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.question-admin-card { padding: var(--space-4); }
+.question-admin-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+.question-admin-text {
+    flex: 1;
+    font-weight: 600;
+    min-width: 200px;
+}
+
+.text-sm { font-size: .85rem; }
+
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.admin-toolbar .filters {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.admin-toolbar .filters .form-control {
+    width: auto;
+    min-width: 160px;
+}
+
+/* Action column in tables */
+.actions-cell {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+/* Small icon-like text buttons used in table rows */
+.btn-icon {
+    padding: 5px 10px;
+    font-size: .8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-icon:hover { text-decoration: none; background: var(--primary-light); color: var(--primary-dark); }
+.btn-icon.danger:hover { background: var(--error-light); color: var(--error); }
+
+/* Confirm deletion form */
+.confirm-box {
+    background: var(--error-light);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    text-align: center;
+}
+.confirm-box h3 { color: var(--error); margin-bottom: var(--space-3); }
+.confirm-box .actions { display: flex; gap: var(--space-3); justify-content: center; }
+
+/* Status pill used in admin tables */
+.status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+.status-pill.active    { background: var(--success-light); color: #14532d; }
+.status-pill.inactive  { background: #e5e7eb; color: #374151; }
+.status-pill.blocked   { background: var(--error-light); color: #7f1d1d; }
+.status-pill.draft     { background: var(--warning-light); color: #78350f; }
+.status-pill.published { background: var(--info-light); color: #075985; }
+.status-pill.closed    { background: #e5e7eb; color: #374151; }
+
+@media (max-width: 768px) {
+    .admin-toolbar { flex-direction: column; align-items: stretch; }
+}

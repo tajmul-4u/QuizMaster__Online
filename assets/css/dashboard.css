@@ -1,0 +1,70 @@
+/* ============================================================
+   assets/css/dashboard.css
+   Styles for student and admin dashboards: stat cards,
+   quick links, and recent results lists.
+   ============================================================ */
+
+/* Welcome banner */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-radius: var(--radius);
+    padding: var(--space-6);
+    margin-bottom: var(--space-5);
+}
+.welcome-banner h1 { font-size: 1.8rem; margin-bottom: var(--space-2); }
+.welcome-banner p { opacity: .9; }
+
+/* Stat grid */
+.stat-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(4, 1fr);
+}
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+}
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.1;
+}
+.stat-card .stat-label {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: .9rem;
+    font-weight: 600;
+}
+.stat-card.stat-success .stat-value { color: var(--success); }
+.stat-card.stat-warning .stat-value { color: var(--warning); }
+.stat-card.stat-info .stat-value    { color: var(--info); }
+
+/* Quick action buttons */
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+/* Section heading inside a dashboard */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+.section-heading h2 { font-size: 1.3rem; }
+
+@media (max-width: 900px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .stat-grid { grid-template-columns: 1fr; }
+}
