@@ -79,7 +79,8 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <div class="timer-box">
             <span class="timer-label">Time Left</span>
-            <span class="timer-value" id="quizTimer" data-seconds="<?= (int) $remaining ?>">00:00</span>
+            <span class="timer-value" id="quizTimer" data-seconds="<?php echo $quiz['duration_minutes'] * 60; ?>">00:00</span>
+
         </div>
     </div>
 
