@@ -10,14 +10,14 @@ Copy the `quizmaster` folder into your XAMPP `htdocs` directory:
 ```
 C:\xampp\htdocs\quizmaster\   (Windows)
 /Applications/XAMPP/htdocs/quizmaster/   (Mac)
-/opt/lampp/htdocs/quizmaster/   (Linux)
+/var/www/html/quizmaster/   (Linux)
 ```
 
 ### 2. Start XAMPP
 Open XAMPP Control Panel and start **Apache** and **MySQL**.
 
 ### 3. Create the database
-Open your browser and go to: http://localhost/phpmyadmin
+Open your browser and go to: http://localhost/html/index.php
 
 - Click **Import** in the top menu
 - Choose `quizmaster/database/schema.sql` and click **Go**
@@ -31,9 +31,4 @@ Go to: http://localhost/quizmaster/index.php
 
  
 
-## Database Configuration
-If your MySQL credentials are different, edit `quizmaster/config/database.php`:
-- DB_HOST: 127.0.0.1
-- DB_NAME: quizMaster
-- DB_USER: root
-- DB_PASS: root123
+ 
